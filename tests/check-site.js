@@ -18,7 +18,7 @@ for(const f of htmls){
  }
  assert(html.includes('rel="canonical"'),`${f}: canonical missing`);
 }
-for(const prefix of ['','en/']){
+for(const prefix of ['','zh/']){
  const html=readFileSync(path.join(root,prefix,'index.html'),'utf8');
  assert((html.match(/<li class="publication/g)||[]).length > 0, 'Publications should render');
  assert(html.includes('portrait.jpg'));
@@ -28,7 +28,7 @@ for(const prefix of ['','en/']){
 const sitemap=readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert(!sitemap.includes('/example/'));
 assert(!sitemap.includes('/publications/'));
-for (const prefix of ['', 'en/']) {
+for (const prefix of ['', 'zh/']) {
   const home = readFileSync(path.join(root,prefix,'index.html'),'utf8');
   assert(!existsSync(path.join(root,prefix,'publications')));
   assert(!/href="[^"]*(github\.com|\/publications\/)/.test(home));

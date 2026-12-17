@@ -38,7 +38,7 @@ test('Shanghai dates cross UTC midnight correctly', () => {
 });
 test('drafts have no public route and translations keep stable keys',()=>{
   assert.equal(route({lang:'zh',kind:'notes',key:'example',draft:true}),false);
-  assert.equal(route({lang:'en',kind:'notes',key:'example'}),'/en/notes/example/');
+  assert.equal(route({lang:'en',kind:'notes',key:'example'}),'/notes/example/');
   assert.equal(route({lang:'zh',kind:'profile',key:'profile'}),false);
 });
 test('author highlighting is exact and escapes HTML',()=>{

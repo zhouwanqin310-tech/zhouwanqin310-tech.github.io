@@ -8,15 +8,12 @@ created: "2026-09-10"
 affiliation: "MA student in Linguistics and Applied Linguistics · Xiamen University"
 photo: "/assets/portrait.jpg"
 research:
-  -
-    title: "LLMs & sociolinguistics"
-    description: "Language variation, dialect bias, and linguistic normativity in large language models."
-  -
-    title: "Stylistics & academic Chinese"
-    description: "Multidimensional analysis of academic registers and human–AI writing differences."
-  -
-    title: "Corpora & Chinese language teaching"
-    description: "Corpus-driven research and Chinese for specific purposes."
+  - title: "Computational Linguistics"
+    description: "I use corpora and machine learning to study how models represent variation in Chinese."
+  - title: "Sociolinguistics and Modern Chinese Grammar"
+    description: "I study variation across registers, regions and periods, with a focus on dialect bias in language models and grammatical patterns in modern Chinese."
+  - title: "Digital Humanities"
+    description: "I explore how computational methods can help answer questions in the humanities."
 education:
   -
     institution: "Xiamen University"

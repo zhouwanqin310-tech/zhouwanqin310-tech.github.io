@@ -3,8 +3,8 @@ layout: base.njk
 ---
 {% from 'macros.njk' import resourceLinks %}
 {% set t = site.labels[lang] %}
-{% set home = '/en/' if lang == 'en' else '/' %}
-<a class="back-link" href="{{ home }}#{{ kind }}">← {{ kind | kindLabel(lang) }}</a>
+{% set home = '/' if lang == 'en' else '/zh/' %}
+<a class="back-link" href="{{ home }}projects/">← {{ kind | kindLabel(lang) }}</a>
 <article class="detail-article">
   <header class="article-header"><h1>{{ title }}</h1>
   {% if originalTitle %}<p class="original-title">{{ originalTitle }}</p>{% endif %}

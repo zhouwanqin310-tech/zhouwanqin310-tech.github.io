@@ -12,14 +12,14 @@ test('adding Markdown publishes a note, preserves a draft, and exposes a transla
   symlinkSync(path.resolve('node_modules'),path.join(cwd,'node_modules'),'dir');
   writeFileSync(path.join(cwd,'src/content/zh/notes/reading-log.md'),`---\ntitle: 测试阅读记录\nlang: zh\nkind: notes\nkey: reading-log\ndraft: false\ncreated: "2026-01-01"\nupdated: "2026-09-11"\n---\n\n这是新增的 Markdown 正文。\n`);
   execFileSync(process.execPath,[path.resolve('node_modules/@11ty/eleventy/cmd.cjs'),'--quiet'],{cwd,stdio:'pipe'});
-  const note=readFileSync(path.join(cwd,'_site/notes/reading-log/index.html'),'utf8');
-  const home=readFileSync(path.join(cwd,'_site/projects/index.html'),'utf8');
+  const note=readFileSync(path.join(cwd,'_site/zh/notes/reading-log/index.html'),'utf8');
+  const home=readFileSync(path.join(cwd,'_site/zh/projects/index.html'),'utf8');
   assert(note.includes('这是新增的 Markdown 正文。'));
-  assert(note.includes('data-language-switch href="/en/"'));
+  assert(note.includes('data-language-switch href="/"'));
   assert(note.includes('2026-09-11'));
-  assert(home.includes('/notes/reading-log/'));
+  assert(home.includes('/zh/notes/reading-log/'));
   assert(home.includes('2026-09-11'));
-  assert(!existsSync(path.join(cwd,'_site/notes/example/index.html')));
+  assert(!existsSync(path.join(cwd,'_site/zh/notes/example/index.html')));
   assert(!home.includes('研究笔记示例'));
  } finally {rmSync(cwd,{recursive:true,force:true});}
 });

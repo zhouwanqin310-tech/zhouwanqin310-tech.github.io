@@ -94,3 +94,26 @@ html[lang=zh-CN] #about > p{line-height:1.75;margin:11px 0}
 .row{margin-bottom:14px}
 #awards{margin-top:28px}
 @media(max-width:800px){html[lang=en] .mast nav{grid-template-columns:1.45fr 1fr 1fr}}
+
+/* Keep the footer close to the longer column. */
+.academic{margin-block:clamp(18px,3vw,36px) 0}
+.academic .right>section:last-child,.academic .publication:last-child,.academic .right>section>:last-child,.academic .contacts:last-child{margin-bottom:0}
+.site-footer{min-height:0;padding:12px 0 18px;margin:18px auto 0;border-top:1px solid #edf0f2;font-size:12px;align-items:center;flex-direction:row;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#research{margin:18px 0 0;padding:14px 16px}
+#research summary{display:block;line-height:1.45;padding:4px 0}
+#research h3{margin-bottom:5px}
+.academic aside:not(.profile-about) .photo{width:min(65%,195px)}
+.academic aside:not(.profile-about) h1{margin:14px 0 4px;font-size:28px}
+.academic aside:not(.profile-about) .contacts{margin:12px auto 0}
+@media(max-width:800px){
+.academic .profile-about{margin-bottom:20px}
+.academic:not(:has(#about)) aside.profile-experience{display:block;margin-bottom:20px}
+.profile-experience>:not(#research){display:none}
+#research{margin-top:0}
+.site-footer{width:92%;margin-top:14px;font-size:11px}
+}
+@media(min-width:801px) and (max-width:980px){
+html[lang=en] .mast{gap:8px}
+html[lang=en] .mast nav a{font-size:13px;padding:7px 4px}
+html[lang=en] .mast .wordmark{font-size:20px;white-space:nowrap}
+}

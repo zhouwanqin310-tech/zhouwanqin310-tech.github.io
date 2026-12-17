@@ -1,7 +1,7 @@
 {% set t = site.labels[lang] %}
-{% set home = '/en/' if lang == 'en' else '/' %}
+{% set home = '/' if lang == 'en' else '/zh/' %}
 {% set otherLang = 'zh' if lang == 'en' else 'en' %}
-{% set otherHome = '/' if lang == 'en' else '/en/' %}
+{% set otherHome = '/zh/' if lang == 'en' else '/' %}
 
 {% set translated = collections.records | record(key, otherLang, kind) if key else false %}
 {% set switchUrl = translated.data | route if translated else (otherHome + panel + '/' if panel and panel != 'about' else otherHome) %}
@@ -157,7 +157,7 @@
     src="/assets/main.js?v=4"
     defer
   ></script>
-<link rel="stylesheet" href="/assets/academic.css?v=4"></head>
+<link rel="stylesheet" href="/assets/academic.css?v=5"></head>
 
 
 <body class="">
