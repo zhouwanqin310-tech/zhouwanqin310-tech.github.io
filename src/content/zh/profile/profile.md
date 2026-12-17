@@ -31,6 +31,9 @@ education:
     role: "建筑类 · 本科"
     period: "2020.09 — 2021.9"
 experience:
+  - institution: "华东师范大学 Zlab"
+    role: "研究助理（RA）"
+    period: "2026.12 — 至今"
   -
     institution: "上海交通大学“语言与科技”暑期学校"
     role: "暑期学校"

@@ -7,7 +7,7 @@ draft: false
 created: "2026-09-10"
 status: "published"
 venue: "Nankai Linguistics"
-contribution: "Second author; supervisor as first author"
+authors: ['Xin Wang', 'Dandan Liang*', 'Wanqin Zhou']
 year: 2024
 order: 30
 originalTitle: "非宾格假说与汉语本体研究"

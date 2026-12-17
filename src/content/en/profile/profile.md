@@ -31,6 +31,9 @@ education:
     role: "Undergraduate studies · Building Engineering"
     period: "Sep 2020 — Dec 2021"
 experience:
+  - institution: "Zlab, East China Normal University"
+    role: "Research Assistant (RA)"
+    period: "Dec 2026 — Present"
   -
     institution: "Digital Humanities Center, Renmin University of China"
     role: "Student researcher"

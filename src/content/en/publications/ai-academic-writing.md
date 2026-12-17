@@ -7,7 +7,7 @@ draft: false
 created: "2026-09-10"
 status: "review"
 venue: "HSSC"
-contribution: "Co-first author"
+authors: ['Changwei Hu', 'Wanqin Zhou (co-first)', 'Yu Zhu*']
 reviewStatus: "Under peer review"
 order: 30
 links:

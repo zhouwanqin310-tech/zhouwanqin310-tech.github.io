@@ -23,17 +23,23 @@ theme.onclick = () => {
   setTheme(!document.documentElement.classList.contains('dark'));
   localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 };
-const all = document.querySelector('#all');
-if (all) {
-  const expand = () => { if(location.hash === '#all') all.open = true; };
-  expand();
-  window.addEventListener('hashchange', expand);
-  document.querySelector('[href="#all"]').onclick = () => all.open = true;
-  const links = [...document.querySelectorAll('.mast nav a[href*="#"]')];
-  function update() {
-    const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < 150).pop() || links[0];
-    links.forEach(a => a.classList.toggle('active', a === active));
+const panels = [...document.querySelectorAll('.right > section')];
+if (panels.length) {
+  const links = [...document.querySelectorAll('.mast nav a')];
+  function showPanel() {
+    const requested = location.hash.slice(1);
+    const id = requested === 'all' ? 'publications' :
+      panels.some(p => p.id === requested) ? requested : 'about';
+    panels.forEach(panel => panel.hidden = panel.id !== id);
+    links.forEach(link => {
+      const current = link.hash === '#' + id;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    document.querySelector('.right').classList.add('ready');
+    window.scrollTo({top:0,behavior:'instant'});
   }
-  window.addEventListener('scroll', update, {passive:true});
-  update();
+  window.addEventListener('hashchange', showPanel);
+  showPanel();
 }

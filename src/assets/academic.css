@@ -28,7 +28,7 @@ summary:hover{color:#996719}
 #research p{font-size:14px;padding:6px 0}
 .academic section,.academic .section,#all{scroll-margin-top:90px;padding:0;margin:0 0 36px;border:none}
 .academic .section-heading,.row{padding:0;border:0;margin:0 0 18px}
-#about p,#conferences p{font-size:18px;line-height:1.67;margin:17px 0}
+#about > p,#conferences p{font-size:18px;line-height:1.67;margin:17px 0}
 .academic ol{margin:0;padding:0}
 .academic .publication{display:block;background:#f9fafb;border:1px solid #e3e7ed;border-radius:9px;padding:17px 19px;margin-bottom:17px;box-shadow:0 1px 3px #2433470c}
 .academic .publication h4{font:600 18px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;color:#1d2939;margin-bottom:7px}
@@ -54,7 +54,7 @@ summary:hover{color:#996719}
 .contacts{max-width:285px;margin:12px auto}
 #research{margin-bottom:30px}
 .academic h2,.academic .section-heading h2{font-size:24px}
-#about p,#conferences p{font-size:16px}
+#about > p,#conferences p{font-size:16px}
 .academic .publication{padding:15px}
 .academic .publication h4{font-size:17px}
 .academic .row a{font-size:14px}
@@ -62,10 +62,25 @@ summary:hover{color:#996719}
 @media print{.mast{display:none}}
 :lang(zh-CN) .academic{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 html[lang=zh-CN] .academic :is(h2,.section-heading h2){font:700 26px/1.45 "Songti SC",serif;letter-spacing:.06em}
-html[lang=zh-CN] #about p{font-size:17px;line-height:1.95;margin:13px 0;text-align:justify}
+html[lang=zh-CN] #about > p{font-size:17px;line-height:1.95;margin:13px 0;text-align:justify}
 html[lang=zh-CN] #about a{color:#906420}
 html[lang=zh-CN] .academic .publication p{line-height:1.75}
 html[lang=zh-CN] .academic h1{letter-spacing:.12em;padding-left:.12em;font-size:33px}
 html[lang=zh-CN] .mast nav a{font-size:16px;white-space:nowrap}
 .contacts{max-width:240px}
-@media(max-width:800px){html[lang=zh-CN] #about p{font-size:16px}html[lang=zh-CN] .mast nav a{font-size:14px}}
+@media(max-width:800px){html[lang=zh-CN] #about > p{font-size:16px}html[lang=zh-CN] .mast nav a{font-size:14px}}
+.right:not(.ready)>section:not(#about),.right>[hidden],.closing-sections{display:none}
+.selected{margin-top:34px}
+#about .publication p{font-size:15.5px;line-height:1.6;margin:4px 0;text-align:left}
+#publications h3{margin:22px 0 14px}
+.academic .authors strong{font-weight:650;color:#98691e}
+.mast nav{width:68%}
+.mast nav a{white-space:nowrap}
+.contacts{max-width:200px}
+@media(max-width:1050px){.mast nav{flex:1;overflow:auto}.mast nav a{padding:8px}}
+@media(max-width:800px){
+.mast nav{flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px}
+.mast nav a,html[lang=zh-CN] .mast nav a{font-size:13px;padding:7px 2px}
+html[lang=en] .mast nav{grid-template-columns:repeat(3,1fr)}
+.academic:has(.ready #about[hidden]) aside{display:none}
+}

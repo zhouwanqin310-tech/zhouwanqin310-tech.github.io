@@ -4,14 +4,13 @@
 {% macro publication(item, lang, index) %}
 <li class="publication{% if item.data.image %} has-image{% endif %}">
   <span class="publication-number" aria-hidden="true">{{ index }}</span>
-  {% if item.data.image %}<a class="publication-image" href="{{ item.url }}"><img src="{{ item.data.image }}" alt="{{ item.data.imageAlt or item.data.title }}" loading="lazy"></a>{% endif %}
+  {% if item.data.image %}<span class="publication-image"><img src="{{ item.data.image }}" alt="{{ item.data.imageAlt or item.data.title }}" loading="lazy"></span>{% endif %}
   <div class="publication-copy">
-    <h4><a href="{{ item.url }}">{{ item.data.title }}</a></h4>
+    <h4>{{ item.data.title }}</h4>
     {% if item.data.authors %}<p class="authors">{{ item.data.authors | authorsHtml | safe }}</p>{% elif item.data.contribution %}<p class="authors">{{ item.data.contribution }}</p>{% endif %}
     <p class="venue">{{ item.data.venue }}{% if item.data.year %} <span class="separator">·</span> {{ item.data.year }}{% endif %}{% if item.data.volume %}, {{ item.data.volume }}{% endif %}{% if item.data.pages %}, {{ item.data.pages }}{% endif %}{% if item.data.reviewStatus %}<span class="separator">·</span> {{ item.data.reviewStatus }}{% endif %}</p>
     {% if item.data.highlight %}<p class="publication-summary">{{ item.data.highlight }}</p>{% endif %}
     {{ resourceLinks(item.data.links) }}
-    <a class="detail-link" href="{{ item.url }}">{{ '研究概述' if lang == 'zh' else 'Overview' }} <span aria-hidden="true">→</span></a>
   </div>
 </li>
 {% endmacro %}

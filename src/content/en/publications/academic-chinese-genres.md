@@ -7,7 +7,7 @@ draft: false
 created: "2026-09-10"
 status: "review"
 venue: "Digital Humanities"
-contribution: "First author"
+authors: ['Wanqin Zhou', 'Yu Zhu*', 'Yujie Chen']
 reviewStatus: "Under external review"
 order: 20
 originalTitle: "基于通用计量文体学分析平台构建的学术汉语体裁比较研究"

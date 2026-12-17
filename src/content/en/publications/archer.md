@@ -7,7 +7,7 @@ draft: false
 created: "2026-09-10"
 status: "review"
 venue: "EMNLP"
-contribution: "First author"
+authors: ['Wanqin Zhou', 'et al.']
 reviewStatus: "Submitted"
 order: 40
 ---

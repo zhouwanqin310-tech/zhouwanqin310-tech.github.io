@@ -27,5 +27,12 @@ for(const prefix of ['','en/']){
 }
 const sitemap=readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert(!sitemap.includes('/example/'));
-assert(sitemap.includes('/en/publications/renar/'));
+assert(!sitemap.includes('/publications/'));
+for (const prefix of ['', 'en/']) {
+  const home = readFileSync(path.join(root,prefix,'index.html'),'utf8');
+  assert(!existsSync(path.join(root,prefix,'publications')));
+  assert(!/href="[^"]*(github\.com|\/publications\/)/.test(home));
+  assert(home.includes('Zlab'));
+  assert(!home.includes('supervisor as first author'));
+}
 console.log(`PASS: ${htmls.length} pages, local links, bilingual routes, metadata, draft exclusion, publication counts.`);
