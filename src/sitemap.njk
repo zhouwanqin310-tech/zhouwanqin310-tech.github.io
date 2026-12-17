@@ -4,6 +4,6 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for language in site.languages %}{% set prefix = '/en/' if language == 'en' else '/' %}{% set records = collections.records | forLanguage(language) %}<url><loc>{{ site.url }}{{ prefix }}</loc><lastmod>{{ records | latest | dateLabel }}</lastmod></url>{% endfor %}
+{% for language in site.languages %}{% set prefix = '/en/' if language == 'en' else '/' %}{% set records = collections.records | forLanguage(language) %}<url><loc>{{ site.url }}{{ prefix }}</loc><lastmod>{{ records | latest | dateLabel }}</lastmod></url>{% for tab in ['papers','education','experience','projects','conferences'] %}<url><loc>{{ site.url }}{{ prefix }}{{ tab }}/</loc></url>{% endfor %}{% endfor %}
 {% for item in collections.records %}{% if item.data.kind != 'profile' and item.data.kind != 'publications' %}<url><loc>{{ site.url }}{{ item.url }}</loc><lastmod>{{ item.data.contentUpdated | dateLabel }}</lastmod></url>{% endif %}{% endfor %}
 </urlset>

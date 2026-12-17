@@ -3,5 +3,10 @@ layout: home.njk
 title: 周万勤 · 学术主页
 lang: zh
 isHome: true
-permalink: /
+sections: [about, papers, conferences, education, experience, projects]
+pagination:
+  data: sections
+  size: 1
+  alias: panel
+permalink: "/{% if panel != 'about' %}{{ panel }}/{% endif %}"
 ---

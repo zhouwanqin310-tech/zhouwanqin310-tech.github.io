@@ -13,7 +13,7 @@ test('adding Markdown publishes a note, preserves a draft, and exposes a transla
   writeFileSync(path.join(cwd,'src/content/zh/notes/reading-log.md'),`---\ntitle: 测试阅读记录\nlang: zh\nkind: notes\nkey: reading-log\ndraft: false\ncreated: "2026-01-01"\nupdated: "2026-09-11"\n---\n\n这是新增的 Markdown 正文。\n`);
   execFileSync(process.execPath,[path.resolve('node_modules/@11ty/eleventy/cmd.cjs'),'--quiet'],{cwd,stdio:'pipe'});
   const note=readFileSync(path.join(cwd,'_site/notes/reading-log/index.html'),'utf8');
-  const home=readFileSync(path.join(cwd,'_site/index.html'),'utf8');
+  const home=readFileSync(path.join(cwd,'_site/projects/index.html'),'utf8');
   assert(note.includes('这是新增的 Markdown 正文。'));
   assert(note.includes('data-language-switch href="/en/"'));
   assert(note.includes('2026-09-11'));

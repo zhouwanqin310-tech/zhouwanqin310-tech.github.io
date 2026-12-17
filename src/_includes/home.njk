@@ -26,10 +26,9 @@ layout: base.njk
 <a href="{{ link[0] }}" title="{{ link[1] }}" aria-label="{{ link[1] }}">{% if link[2] %}<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="{{ link[2] }}"/></svg>{% else %}<span>iD</span>{% endif %}</a>
 {% endfor %}
 </div>
-<div id="research"><h3>{{ '研究方向' if zh else 'Research Interests' }}</h3>
-{% for item in profile.data.research %}<details><summary>{{ item.title }}</summary><p>{{ item.description }}</p></details>{% endfor %}</div>
 </aside>
-<div class="right">
+<div class="right ready">
+{% if panel == "about" %}
 <section id="about">
 {% if zh %}
 <h2>个人简介</h2>
@@ -43,16 +42,19 @@ layout: base.njk
 <p>I also use corpus methods and statistical modeling to compare academic genres and develop resources for Chinese language teaching.</p>
 {% endif %}
 <div class="selected">
-<div class="row"><h2>{{ '代表作' if zh else 'Selected Publications' }}</h2><a href="#publications">{{ '全部成果' if zh else 'View All' }} →</a></div>
+<div class="row"><h2>{{ '代表作' if zh else 'Selected Publications' }}</h2><a href="{{ home }}papers/">{{ '全部成果' if zh else 'View All' }} →</a></div>
 <ol>{% for item in pubs | forStatus('published') %}{% if loop.index <= 2 %}{{ publication(item,lang,loop.index) }}{% endif %}{% endfor %}</ol>
 </div></section>
+{% elif panel == "papers" %}
 <section id="publications"><h2>{{ t.publications }}</h2>
 {% for status in ['published','review'] %}<h3>{{ t.published if status=='published' else t.review }}</h3>
 <ol>{% for item in pubs | forStatus(status) %}{{ publication(item,lang,loop.index) }}{% endfor %}</ol>{% endfor %}
 </section>
+{% elif panel == "conferences" %}
 <section id="conferences"><h2>{{ '学术会议' if zh else 'Conferences' }}</h2>
 {% for item in pubs %}{% if item.data.key in ['beyond-dialect-labels','renar'] %}
 <p><b>{{ 'NLPCC' if item.data.key=='beyond-dialect-labels' else 'AAAI' }} 2026 · {{ "口头报告" if zh else "Oral" }}</b><br>{{ item.data.title }}</p>{% endif %}{% endfor %}</section>
+{% elif panel == "education" %}
 <section
   class="section"
   id="education"
@@ -74,32 +76,6 @@ layout: base.njk
   </div>
 
   {{ experience(profile.data.education) }}
-
-</section>
-
-
-
-<section
-  class="section"
-  id="experience"
->
-
-  <div class="section-heading">
-
-    <h2>
-      {{ '研究经历' if lang == 'zh' else 'Research experience' }}
-    </h2>
-
-    <span
-      class="section-english"
-      aria-hidden="true"
-    >
-      {{ 'Research experience' if lang == 'zh' else '' }}
-    </span>
-
-  </div>
-
-  {{ experience(profile.data.experience) }}
 
 </section>
 
@@ -150,6 +126,36 @@ layout: base.njk
 
 
 
+{% elif panel == "experience" %}
+<section
+  class="section"
+  id="experience"
+>
+
+  <div class="section-heading">
+
+    <h2>
+      {{ '研究经历' if lang == 'zh' else 'Research experience' }}
+    </h2>
+
+    <span
+      class="section-english"
+      aria-hidden="true"
+    >
+      {{ 'Research experience' if lang == 'zh' else '' }}
+    </span>
+
+  </div>
+
+  {{ experience(profile.data.experience) }}
+
+</section>
+
+
+
+<div id="research"><h3>{{ '研究方向' if zh else 'Research Interests' }}</h3>
+{% for item in profile.data.research %}<details><summary>{{ item.title }}</summary><p>{{ item.description }}</p></details>{% endfor %}</div>
+{% elif panel == "projects" %}
 <section
   class="section"
   id="projects"
@@ -195,10 +201,11 @@ layout: base.njk
 
 
 
-<div class="closing-sections">
+
 
   {% for kind in ['activities', 'notes'] %}
 
+  {% if (records | forKind(kind)).length %}
   <section
     class="section"
     id="{{ kind }}"
@@ -247,9 +254,9 @@ layout: base.njk
 
     {% endif %}
 
-  </section>
+  </section>{% endif %}
 
   {% endfor %}
 
-</div>
+{% endif %}
 </div>

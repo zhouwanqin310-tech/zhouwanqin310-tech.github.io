@@ -33,6 +33,10 @@ for (const prefix of ['', 'en/']) {
   assert(!existsSync(path.join(root,prefix,'publications')));
   assert(!/href="[^"]*(github\.com|\/publications\/)/.test(home));
   assert(home.includes('Zlab'));
+  assert.equal((home.match(/<li class="publication/g)||[]).length,2);
+  assert(!/id="(education|awards|projects|experience|conferences|publications|research)"/.test(home));
+  const education=readFileSync(path.join(root,prefix,'education/index.html'),'utf8');
+  assert(education.includes('id="education"') && education.includes('id="awards"'));
   assert(!home.includes('supervisor as first author'));
 }
 console.log(`PASS: ${htmls.length} pages, local links, bilingual routes, metadata, draft exclusion, publication counts.`);
