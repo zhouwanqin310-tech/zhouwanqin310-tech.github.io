@@ -60,3 +60,12 @@ summary:hover{color:#996719}
 .academic .row a{font-size:14px}
 }
 @media print{.mast{display:none}}
+:lang(zh-CN) .academic{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+html[lang=zh-CN] .academic :is(h2,.section-heading h2){font:700 26px/1.45 "Songti SC",serif;letter-spacing:.06em}
+html[lang=zh-CN] #about p{font-size:17px;line-height:1.95;margin:13px 0;text-align:justify}
+html[lang=zh-CN] #about a{color:#906420}
+html[lang=zh-CN] .academic .publication p{line-height:1.75}
+html[lang=zh-CN] .academic h1{letter-spacing:.12em;padding-left:.12em;font-size:33px}
+html[lang=zh-CN] .mast nav a{font-size:16px;white-space:nowrap}
+.contacts{max-width:240px}
+@media(max-width:800px){html[lang=zh-CN] #about p{font-size:16px}html[lang=zh-CN] .mast nav a{font-size:14px}}

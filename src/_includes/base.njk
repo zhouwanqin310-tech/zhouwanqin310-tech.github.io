@@ -4,7 +4,7 @@
 {% set otherHome = '/' if lang == 'en' else '/en/' %}
 
 {% set translated = collections.records | record(key, otherLang, kind) if key else false %}
-{% set switchUrl = translated.data | route if translated else (otherHome + 'cv/' if isCV else otherHome) %}
+{% set switchUrl = translated.data | route if translated else otherHome %}
 {% set langRecords = collections.records | forLanguage(lang) %}
 
 {# =========================
@@ -51,7 +51,8 @@
 {id:'publications', label:t.publications},
 {id:'conferences', label:'学术会议' if zh else 'Conferences'},
 {id:'education', label:educationLabel},
-{id:'experience', label:'研究经历' if zh else 'Experience'}
+{id:'experience', label:'研究经历' if zh else 'Experience'},
+{id:'projects', label:t.projects}
 ] %}
 <!doctype html>
 
@@ -88,7 +89,7 @@
     href="{{ site.url }}{{ page.url }}"
   >
 
-  {% if translated or isHome or isCV %}
+  {% if translated or isHome %}
   <link
     rel="alternate"
     hreflang="{{ 'zh-CN' if otherLang == 'zh' else 'en' }}"
@@ -159,7 +160,7 @@
 <link rel="stylesheet" href="/assets/academic.css"></head>
 
 
-<body class="{{ 'cv-page' if isCV else '' }}">
+<body class="">
 
   <a
     class="skip-link"
@@ -186,7 +187,7 @@
     <a class="switch" data-language-switch href="{{ switchUrl }}" lang="{{ otherLang }}">{{ 'EN' if zh else '中文' }}</a>
 <nav>
 {% for item in navItems %}<a href="{{ home }}#{{ item.id }}">{{ item.label }}</a>{% endfor %}
-<a href="{{ home }}cv/">{{ t.cv }}</a>
+
 </nav>
 <button id="theme" aria-label="{{ '切换深浅色' if zh else 'Toggle theme' }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></button>
 
@@ -200,7 +201,7 @@
 
   <main
     id="main"
-    class="{{ 'academic' if isHome else 'sheet' }} {{ 'detail-sheet' if not isHome and not isCV else '' }}"
+    class="{{ 'academic' if isHome else 'sheet' }} {{ 'detail-sheet' if not isHome else '' }}"
   >
     {{ content | safe }}
   </main>

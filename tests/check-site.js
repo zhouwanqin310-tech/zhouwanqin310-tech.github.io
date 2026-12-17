@@ -22,7 +22,7 @@ for(const prefix of ['','en/']){
  const html=readFileSync(path.join(root,prefix,'index.html'),'utf8');
  assert((html.match(/<li class="publication/g)||[]).length > 0, 'Publications should render');
  assert(html.includes('portrait.jpg'));
- assert(existsSync(path.join(root,prefix,'cv/index.html')));
+ assert(!existsSync(path.join(root,prefix,'cv/index.html')));
  assert(!existsSync(path.join(root,prefix,'notes/example/index.html')));
 }
 const sitemap=readFileSync(path.join(root,'sitemap.xml'),'utf8');

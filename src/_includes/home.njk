@@ -22,8 +22,7 @@ layout: base.njk
 ['mailto:'+site.email,t.email,'M2 5h20v14H2z M2 5l10 8L22 5'],
 ['https://www.xmu.edu.cn/','Xiamen University','M1 9l11-6 11 6-11 6z M6 12v6q6 4 12 0v-6M22 10v7'],
 ['https://orcid.org/0009-0008-1454-5956','ORCID',''],
-[site.github,'GitHub','M9 22v-4c-4 1-4-2-6-3m12 7v-4q0-1-1-2c7-1 8-7 5-10l-.2-4-4 2q-3-1-6 0L5 2v4c-3 3-2 9 5 10q-1 1-1 2'],
-[home+'cv/',t.cv,'M5 2h10l4 4v16H5z M9 11h6m-6 5h6M14 2v5h5']
+[site.github,'GitHub','M9 22v-4c-4 1-4-2-6-3m12 7v-4q0-1-1-2c7-1 8-7 5-10l-.2-4-4 2q-3-1-6 0L5 2v4c-3 3-2 9 5 10q-1 1-1 2']
 ] %}
 <a href="{{ link[0] }}" title="{{ link[1] }}" aria-label="{{ link[1] }}">{% if link[2] %}<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="{{ link[2] }}"/></svg>{% else %}<span>iD</span>{% endif %}</a>
 {% endfor %}
@@ -35,9 +34,9 @@ layout: base.njk
 <section id="about">
 {% if zh %}
 <h2>个人简介</h2>
-<p>我是周万勤（Wanqin Zhou），现为<b>厦门大学</b>语言学及应用语言学硕士研究生，本科就读于中国矿业大学汉语言文学专业。</p>
-<p>我研究汉语中的语言变异，尤其关注大语言模型如何理解方言书写，以及它们在什么情况下会建议使用者改用普通话。</p>
-<p>我也结合语料库分析、统计建模和机器学习，比较不同体裁的学术汉语，探索语料库在中文教学中的应用。</p>
+<p>我是周万勤，现为<b>厦门大学</b>语言学及应用语言学硕士研究生，本科就读于中国矿业大学汉语言文学专业。</p>
+<p>我主要从事计算语言学相关研究，关注语言变异、汉语在大语言模型中的表征等问题。我的研究通常从具体的语言学问题出发，结合语料库分析、统计建模和机器学习方法，探索语言规律与模型行为之间的联系。</p>
+<p>欢迎与我<a href="mailto:{{ site.email }}">交流、合作</a>！</p>
 {% else %}
 <h2>About</h2>
 <p>I am an MA student in Linguistics and Applied Linguistics at <b>Xiamen University</b>. I studied Chinese Language and Literature at China University of Mining and Technology.</p>
@@ -46,15 +45,15 @@ layout: base.njk
 {% endif %}
 </section>
 <section id="publications">
-<div class="row"><h2>{{ '代表性论文' if zh else 'Selected Publications' }}</h2><a href="#all">{{ '查看全部' if zh else 'View All' }} →</a></div>
+<div class="row"><h2>{{ '代表作' if zh else 'Selected Publications' }}</h2><a href="#all">{{ '全部成果' if zh else 'View All' }} →</a></div>
 <ol>{% for item in pubs | forStatus('published') %}{% if loop.index <= 2 %}{{ publication(item,lang,loop.index) }}{% endif %}{% endfor %}</ol>
-<details id="all"><summary>{{ '全部学术成果' if zh else 'All Publications' }}</summary>
+<details id="all"><summary>{{ '论文目录' if zh else 'All Publications' }}</summary>
 {% for status in ['published','review'] %}<h3>{{ t.published if status=='published' else t.review }}</h3>
 <ol>{% for item in pubs | forStatus(status) %}{{ publication(item,lang,loop.index) }}{% endfor %}</ol>{% endfor %}</details>
 </section>
 <section id="conferences"><h2>{{ '学术会议' if zh else 'Conferences' }}</h2>
 {% for item in pubs %}{% if item.data.key in ['beyond-dialect-labels','renar'] %}
-<p><b>{{ 'NLPCC' if item.data.key=='beyond-dialect-labels' else 'AAAI' }} 2026 · Oral</b><br><a href="{{ item.url }}">{{ item.data.title }}</a></p>{% endif %}{% endfor %}</section>
+<p><b>{{ 'NLPCC' if item.data.key=='beyond-dialect-labels' else 'AAAI' }} 2026 · {{ "口头报告" if zh else "Oral" }}</b><br><a href="{{ item.url }}">{{ item.data.title }}</a></p>{% endif %}{% endfor %}</section>
 <section
   class="section"
   id="education"
