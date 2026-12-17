@@ -19,10 +19,6 @@ research:
     description: "关注任何以人文学科为主要研究对象、以当代计算手段为研究方法的研究路径。"
 education:
   -
-    institution: "XX大学"
-    role: "计算社会语言学 · 博士研究生"
-    period: "即将"
-  -
     institution: "厦门大学"
     role: "语言学及应用语言学 · 硕士研究生"
     period: "2024.09 — 至今"

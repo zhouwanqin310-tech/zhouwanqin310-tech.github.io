@@ -5,11 +5,15 @@ kind: "publications"
 key: "dialect-normativity"
 draft: false
 created: "2026-09-10"
-status: "review"
-venue: "InJAL"
-contribution: "First author"
-reviewStatus: "Abstract accepted; full manuscript under review"
-order: 10
+status: "published"
+venue: "International Journal of Applied Linguistics"
+authors: ["Wanqin Zhou", "Yu Zhu*"]
+year: 2026
+updated: "2026-12-14"
+links:
+  - label: DOI
+    url: https://doi.org/10.1111/ijal.70458
+order: 1
 highlight: "Dialect bias and linguistic normativity in generative language models."
 ---
 
@@ -20,5 +24,3 @@ Do large language models reproduce social biases toward Chinese dialects, and do
 ## Findings
 
 The study finds that the models do not simply mirror social dialect biases, while displaying marked normative constraints on dialect use.
-
-This manuscript remains under review. Status information follows the author-provided CV.

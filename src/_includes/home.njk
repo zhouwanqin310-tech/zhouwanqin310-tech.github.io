@@ -10,115 +10,51 @@ layout: base.njk
 {% set home = '/en/' if lang == 'en' else '/' %}
 
 
-<section class="intro" aria-labelledby="name">
-
-  <div class="intro-copy">
-
-    <h1 id="name">
-      {{ t.name }}
-    </h1>
-
-    <p
-      class="name-secondary"
-      lang="{{ 'en' if lang == 'zh' else 'zh-CN' }}"
-    >
-      {{ site.nameEn if lang == 'zh' else site.name }}
-    </p>
-
-    <p class="affiliation">
-      {{ profile.data.affiliation }}
-    </p>
-
-    <div class="bio prose">
-      {{ profile.templateContent | safe }}
-    </div>
-
-
-    <div class="contact-links">
-
-      <a href="mailto:{{ site.email }}">
-        {{ t.email }}
-      </a>
-
-      <span aria-hidden="true">/</span>
-
-      <a href="{{ site.github }}">
-        GitHub
-      </a>
-
-      <span aria-hidden="true">/</span>
-
-      <a href="{{ home }}cv/">
-        {{ '完整简历' if lang == 'zh' else 'Curriculum vitae' }}
-        <span aria-hidden="true">↗</span>
-      </a>
-
-    </div>
-
-  </div>
-
-
-  <figure class="portrait">
-
-    <img
-      src="{{ profile.data.photo }}"
-      alt="{{ '周万勤在书架前手持书籍的照片' if lang == 'zh' else 'Wanqin Zhou holding books in front of a bookshelf' }}"
-      width="1279"
-      height="1706"
-      fetchpriority="high"
-    >
-
-  </figure>
-
+{% set zh = lang == 'zh' %}
+{% set pubs = records | forKind('publications') %}
+<aside>
+<img class="photo" src="{{ profile.data.photo }}" alt="{{ t.name }}">
+<h1>{{ t.name }}</h1>
+<b>{{ '硕士研究生' if zh else 'MA Student' }}</b>
+<p>{{ '厦门大学' if zh else 'Xiamen University' }}</p>
+<div class="contacts">
+{% for link in [
+['mailto:'+site.email,t.email,'M2 5h20v14H2z M2 5l10 8L22 5'],
+['https://www.xmu.edu.cn/','Xiamen University','M1 9l11-6 11 6-11 6z M6 12v6q6 4 12 0v-6M22 10v7'],
+['https://orcid.org/0009-0008-1454-5956','ORCID',''],
+[site.github,'GitHub','M9 22v-4c-4 1-4-2-6-3m12 7v-4q0-1-1-2c7-1 8-7 5-10l-.2-4-4 2q-3-1-6 0L5 2v4c-3 3-2 9 5 10q-1 1-1 2'],
+[home+'cv/',t.cv,'M5 2h10l4 4v16H5z M9 11h6m-6 5h6M14 2v5h5']
+] %}
+<a href="{{ link[0] }}" title="{{ link[1] }}" aria-label="{{ link[1] }}">{% if link[2] %}<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="{{ link[2] }}"/></svg>{% else %}<span>iD</span>{% endif %}</a>
+{% endfor %}
+</div>
+<div id="research"><h3>{{ '研究方向' if zh else 'Research Interests' }}</h3>
+{% for item in profile.data.research %}<details><summary>{{ item.title }}</summary><p>{{ item.description }}</p></details>{% endfor %}</div>
+</aside>
+<div class="right">
+<section id="about">
+{% if zh %}
+<h2>个人简介</h2>
+<p>我是周万勤（Wanqin Zhou），现为<b>厦门大学</b>语言学及应用语言学硕士研究生，本科就读于中国矿业大学汉语言文学专业。</p>
+<p>我研究汉语中的语言变异，尤其关注大语言模型如何理解方言书写，以及它们在什么情况下会建议使用者改用普通话。</p>
+<p>我也结合语料库分析、统计建模和机器学习，比较不同体裁的学术汉语，探索语料库在中文教学中的应用。</p>
+{% else %}
+<h2>About</h2>
+<p>I am an MA student in Linguistics and Applied Linguistics at <b>Xiamen University</b>. I studied Chinese Language and Literature at China University of Mining and Technology.</p>
+<p>I study language variation in Chinese, especially how large language models interpret written dialects and when they encourage speakers to use standard Mandarin.</p>
+<p>I also use corpus methods and statistical modeling to compare academic genres and develop resources for Chinese language teaching.</p>
+{% endif %}
 </section>
-
-
-
-<section
-  class="section research"
-  id="research"
->
-
-  <div class="section-heading">
-
-    <h2>
-      {{ t.research }}
-    </h2>
-
-    <span
-      class="section-english"
-      aria-hidden="true"
-    >
-      {{ 'Research interests' if lang == 'zh' else '' }}
-    </span>
-
-  </div>
-
-
-  <div class="research-list">
-
-    {% for interest in profile.data.research %}
-
-    <div class="research-item">
-
-      <h3>
-        {{ interest.title }}
-      </h3>
-
-      <p>
-        {{ interest.description }}
-      </p>
-
-    </div>
-
-    {% endfor %}
-
-  </div>
-
+<section id="publications">
+<div class="row"><h2>{{ '代表性论文' if zh else 'Selected Publications' }}</h2><a href="#all">{{ '查看全部' if zh else 'View All' }} →</a></div>
+<ol>{% for item in pubs | forStatus('published') %}{% if loop.index <= 2 %}{{ publication(item,lang,loop.index) }}{% endif %}{% endfor %}</ol>
+<details id="all"><summary>{{ '全部学术成果' if zh else 'All Publications' }}</summary>
+{% for status in ['published','review'] %}<h3>{{ t.published if status=='published' else t.review }}</h3>
+<ol>{% for item in pubs | forStatus(status) %}{{ publication(item,lang,loop.index) }}{% endfor %}</ol>{% endfor %}</details>
 </section>
-
-
-
+<section id="conferences"><h2>{{ '学术会议' if zh else 'Conferences' }}</h2>
+{% for item in pubs %}{% if item.data.key in ['beyond-dialect-labels','renar'] %}
+<p><b>{{ 'NLPCC' if item.data.key=='beyond-dialect-labels' else 'AAAI' }} 2026 · Oral</b><br><a href="{{ item.url }}">{{ item.data.title }}</a></p>{% endif %}{% endfor %}</section>
 <section
   class="section"
   id="education"
@@ -140,63 +76,6 @@ layout: base.njk
   </div>
 
   {{ experience(profile.data.education) }}
-
-</section>
-
-
-
-<section
-  class="section"
-  id="publications"
->
-
-  <div class="section-heading">
-
-    <h2>
-      {{ t.publications }}
-    </h2>
-
-    <span
-      class="section-english"
-      aria-hidden="true"
-    >
-      {{ 'Publications' if lang == 'zh' else '' }}
-    </span>
-
-  </div>
-
-
-  {% set pubs = records | forKind('publications') %}
-
-
-  {#
-    顺序：
-    1. 在投与审稿中
-    2. 已发表
-  #}
-
-  {% for status in ['review', 'published'] %}
-
-  <div class="publication-group">
-
-    <h3 class="group-title">
-      {{ t.published if status == 'published' else t.review }}
-    </h3>
-
-
-    <ol class="publication-list">
-
-      {% for item in pubs | forStatus(status) %}
-
-        {{ publication(item, lang, loop.index) }}
-
-      {% endfor %}
-
-    </ol>
-
-  </div>
-
-  {% endfor %}
 
 </section>
 
@@ -348,7 +227,7 @@ layout: base.njk
       <li>
 
         <time>
-          {{ item.data.eventDate or item.data.created | dateLabel }}
+          {{ item.data.eventDate or item.data.updated or item.data.created | dateLabel }}
         </time>
 
         <a href="{{ item.url }}">
@@ -374,4 +253,5 @@ layout: base.njk
 
   {% endfor %}
 
+</div>
 </div>

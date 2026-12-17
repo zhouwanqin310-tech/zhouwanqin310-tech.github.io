@@ -8,6 +8,7 @@ created: "2026-09-10"
 status: "published"
 venue: "Nankai Linguistics"
 contribution: "Second author; supervisor as first author"
+year: 2024
 order: 30
 originalTitle: "非宾格假说与汉语本体研究"
 ---

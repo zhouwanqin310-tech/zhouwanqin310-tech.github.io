@@ -1,0 +1,62 @@
+body{background:white;color:#364353;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.dark{filter:invert(.91) hue-rotate(180deg);background:#fff}
+.dark img{filter:hue-rotate(180deg) invert(1)}
+.mast,.academic,.site-footer{width:95.6%;max-width:1200px;margin:auto}
+.mast,.mast nav,.contacts,.row{display:flex;align-items:center;justify-content:space-between}
+.mast{position:sticky;top:0;background:#fffe;z-index:5;min-height:68px;gap:16px}
+.mast nav{margin-left:auto;width:61%}
+.mast a,.academic a{color:inherit;text-decoration:none}
+.mast .wordmark,.academic h1,.academic h2,.academic .section-heading h2{font:bold 29px/1.25 Georgia,"Songti SC",serif;color:#1e293b;letter-spacing:0}
+.mast nav a,.switch,#theme{padding:8px 12px;border-radius:8px;font-size:15px}
+.switch,#theme{border:1px solid #e4e7eb;background:white;display:grid;place-items:center;min-height:40px;cursor:pointer;color:inherit}
+.mast .active,.mast a:hover,#theme:hover{background:#f6f6f1}
+.academic{display:grid;grid-template-columns:30.3% minmax(0,1fr);gap:4.5%;margin:44px auto 80px}
+aside{text-align:center}
+.photo{width:80%;aspect-ratio:1;height:auto;object-fit:cover;object-position:center 32%;border-radius:19px;margin:auto;display:block;box-shadow:0 8px 18px #18283c1c}
+.academic h1{font-size:36px;margin:24px 0 8px}
+.academic b,.academic strong,.academic .row a,.academic a:hover{color:#a07534;font-weight:500}
+aside>b{font-size:20px}
+aside>p{font-size:18px;margin-top:4px}
+.contacts{margin:25px auto;width:88%}
+.contacts a{display:grid;place-items:center;width:40px;height:40px}
+.contacts span{background:#485769;color:white;border-radius:50%;font:600 13px/21px Arial;width:21px}
+#research{background:#eff4fa;text-align:left;padding:17px 18px;border-radius:7px}
+.academic h3{font-size:18px;margin-bottom:8px}
+summary{cursor:pointer}
+#research summary{list-style:none;padding:3px 0}
+summary:hover{color:#996719}
+#research p{font-size:14px;padding:6px 0}
+.academic section,.academic .section,#all{scroll-margin-top:90px;padding:0;margin:0 0 36px;border:none}
+.academic .section-heading,.row{padding:0;border:0;margin:0 0 18px}
+#about p,#conferences p{font-size:18px;line-height:1.67;margin:17px 0}
+.academic ol{margin:0;padding:0}
+.academic .publication{display:block;background:#f9fafb;border:1px solid #e3e7ed;border-radius:9px;padding:17px 19px;margin-bottom:17px;box-shadow:0 1px 3px #2433470c}
+.academic .publication h4{font:600 18px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;color:#1d2939;margin-bottom:7px}
+.publication-number,.academic .section-english,.closing-sections section:has(.empty-note){display:none}
+.academic .publication p{font-size:15.5px;line-height:1.5;color:#4f5b6a;margin:3px 0}
+.academic .publication .publication-summary{margin-top:8px;color:#617083}
+.academic .resource-links,.academic .detail-link{display:inline-flex;font-size:14px;margin:6px 16px 0 0;color:#805e29}
+#all summary{margin-bottom:14px}
+.academic .experience-list h3{font-size:17px}
+@media(max-width:980px){
+.mast nav{width:auto;flex:1}
+.mast nav a{padding:7px;font-size:14px}
+.mast .wordmark{font-size:22px}
+}
+@media(max-width:800px){
+.mast,.academic{width:92%}
+.mast{flex-wrap:wrap;gap:6px;padding:8px 0;position:relative}
+.mast nav{order:4;flex-basis:100%;overflow:auto;white-space:nowrap}
+#theme{margin-left:auto}
+.academic{display:block;margin-top:22px}
+.photo{width:195px}
+.academic h1{margin-top:15px;font-size:30px}
+.contacts{max-width:285px;margin:12px auto}
+#research{margin-bottom:30px}
+.academic h2,.academic .section-heading h2{font-size:24px}
+#about p,#conferences p{font-size:16px}
+.academic .publication{padding:15px}
+.academic .publication h4{font-size:17px}
+.academic .row a{font-size:14px}
+}
+@media print{.mast{display:none}}

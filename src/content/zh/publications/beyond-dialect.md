@@ -11,7 +11,8 @@ authors:
   - "Wanqin Zhou"
   - "Keyan Jin*"
 year: 2026
-order: 10
+order: 2
+highlight: "通过受控语料和特征消融，考察语言模型如何区分方言类别与局部书写形式。"
 ---
 
 ## 研究概述
