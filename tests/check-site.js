@@ -34,9 +34,18 @@ for (const prefix of ['', 'zh/']) {
   assert(!/href="[^"]*(github\.com|\/publications\/)/.test(home));
   assert(home.includes('Zlab'));
   assert.equal((home.match(/<li class="publication/g)||[]).length,2);
-  assert(!/id="(education|awards|projects|experience|conferences|publications|research)"/.test(home));
+  assert(!/id="(education|awards|projects|experience|conferences|publications)"/.test(home));
   const education=readFileSync(path.join(root,prefix,'education/index.html'),'utf8');
   assert(education.includes('id="education"') && education.includes('id="awards"'));
   assert(!home.includes('supervisor as first author'));
 }
 console.log(`PASS: ${htmls.length} pages, local links, bilingual routes, metadata, draft exclusion, publication counts.`);
+for (const prefix of ['', 'zh/']) {
+  const sidebars = ['', 'experience/', 'education/', 'projects/', 'papers/', 'conferences/'].map(tab => {
+    const html = readFileSync(path.join(root,prefix,tab,'index.html'),'utf8');
+    const sidebar = html.match(/<aside[^>]*>[\s\S]*?<\/aside>/)?.[0];
+    assert(sidebar?.includes('id="research"'));
+    return sidebar;
+  });
+  assert.equal(new Set(sidebars).size,1);
+}
