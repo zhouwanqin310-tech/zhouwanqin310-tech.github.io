@@ -1,0 +1,18 @@
+{% set profile = collections.records | record('profile', lang) %}
+<aside class="profile">
+<img class="photo" src="{{ profile.data.photo }}" alt="{{ t.name }}">
+<div class="profile-name">{{ t.name }}</div>
+<b>{{ '硕士研究生' if zh else 'MA Student' }}</b>
+<p><img class="seal" src="/assets/xmu.png" alt="">{{ '厦门大学' if zh else 'Xiamen University' }}</p>
+<div class="contacts">
+{% for link in [
+['mailto:'+site.email,t.email,'M2 5h20v14H2z M2 5l10 8L22 5'],
+['https://www.xmu.edu.cn/','Xiamen University','M1 9l11-6 11 6-11 6z M6 12v6q6 4 12 0v-6M22 10v7'],
+['https://orcid.org/0009-0008-1454-5956','ORCID','']
+] %}
+<a href="{{ link[0] }}" title="{{ link[1] }}" aria-label="{{ link[1] }}">{% if link[2] %}<svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="{{ link[2] }}"/></svg>{% else %}<span>iD</span>{% endif %}</a>
+{% endfor %}
+</div>
+<div id="research"><h3>{{ '研究方向' if zh else 'Research Interests' }}</h3>
+{% for item in profile.data.research %}<details><summary>{{ item.title }}</summary><p>{{ item.description }}</p></details>{% endfor %}</div>
+</aside>

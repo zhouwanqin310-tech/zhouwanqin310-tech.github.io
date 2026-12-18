@@ -15,5 +15,5 @@
 </li>
 {% endmacro %}
 {% macro experience(items) %}
-<ul class="experience-list">{% for item in items %}<li><div><h3>{{ item.institution }}</h3><p>{{ item.role }}</p></div><span class="experience-date">{{ item.period }}</span></li>{% endfor %}</ul>
+<ul class="experience-list">{% for item in items %}<li><div><h3>{% if item.institution in ['厦门大学','Xiamen University'] %}<img class="seal" src="/assets/xmu.png" alt="">{% elif item.institution in ['中国矿业大学','China University of Mining and Technology'] %}<img class="seal" src="/assets/cumt.png" alt="">{% endif %}{{ item.institution }}</h3><p>{{ item.role }}</p></div><span class="experience-date">{{ item.period }}</span></li>{% endfor %}</ul>
 {% endmacro %}

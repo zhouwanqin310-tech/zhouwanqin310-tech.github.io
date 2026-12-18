@@ -157,7 +157,7 @@
     src="/assets/main.js?v=4"
     defer
   ></script>
-<link rel="stylesheet" href="/assets/academic.css?v=6"></head>
+<link rel="stylesheet" href="/assets/academic.css?v=7"></head>
 
 
 <body class="">
@@ -201,9 +201,17 @@
 
   <main
     id="main"
-    class="{{ 'academic' if isHome else 'sheet' }} {{ 'detail-sheet' if not isHome else '' }}"
+    class="{{ 'academic' if isHome or kind else 'sheet' }}"
   >
-    {{ content | safe }}
+    {% if isHome or kind %}
+      {% include "profile.njk" %}
+      <div class="right" tabindex="0">
+      {% if isHome %}<h1 class="sr-title">{{ title }}</h1>{% endif %}
+      {{ content | safe }}
+      </div>
+    {% else %}
+      {{ content | safe }}
+    {% endif %}
   </main>
 
 
